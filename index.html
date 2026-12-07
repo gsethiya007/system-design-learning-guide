@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Design 2.0 — Learning Guide</title>
+<meta name="description" content="Interactive study guide for the Systems Design 2.0 playlist: 60 lectures with progress tracking, a study timeline, highlights, notes and an Ask Claude tutor.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f5bd3'/><path d='M8 22V10h6a4 4 0 0 1 0 8h-6M18 22l6-12' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button class="icon-btn only-mobile" id="btn-menu" aria-label="Open lecture list">☰</button>
+    <a class="brand" href="#/dashboard"><span class="logo">SD</span><span class="brand-text">System Design 2.0</span></a>
+    <nav class="top-nav">
+      <a href="#/dashboard" data-nav="dashboard">Dashboard</a>
+      <a href="#/intro" data-nav="intro">Guide intro</a>
+      <a href="#/notebook" data-nav="notebook">My notebook</a>
+    </nav>
+    <div class="top-actions">
+      <div class="mini-progress" title="Lectures completed"><div class="mini-bar"><span id="mini-fill"></span></div><span id="mini-label">0/60</span></div>
+      <button class="icon-btn" id="btn-theme" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+      <button class="icon-btn" id="btn-panel" aria-label="Toggle side panel" title="Notes, highlights and Ask Claude">✎</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <input type="search" id="search" placeholder="Search lectures…" autocomplete="off">
+      <div class="filter-row">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="todo">To do</button>
+        <button class="chip" data-filter="doing">In progress</button>
+        <button class="chip" data-filter="done">Done</button>
+      </div>
+    </div>
+    <nav id="lecture-list" class="lecture-list"></nav>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1"></main>
+
+  <aside class="panel" id="panel">
+    <div class="panel-tabs" role="tablist">
+      <button role="tab" data-tab="notes" class="active">Notes</button>
+      <button role="tab" data-tab="highlights">Highlights</button>
+      <button role="tab" data-tab="claude">Ask Claude</button>
+    </div>
+    <section class="panel-body" data-pane="notes"></section>
+    <section class="panel-body hidden" data-pane="highlights"></section>
+    <section class="panel-body hidden" data-pane="claude"></section>
+  </aside>
+</div>
+
+<div id="sel-toolbar" class="sel-toolbar hidden" role="toolbar" aria-label="Selection actions">
+  <button data-color="yellow" class="sw yellow" title="Highlight yellow"></button>
+  <button data-color="green" class="sw green" title="Highlight green"></button>
+  <button data-color="blue" class="sw blue" title="Highlight blue"></button>
+  <button data-color="pink" class="sw pink" title="Highlight pink"></button>
+  <span class="sep"></span>
+  <button data-act="note" title="Highlight and add a note">+ Note</button>
+  <button data-act="ask" title="Ask Claude about this passage">Ask Claude</button>
+</div>
+
+<div id="hl-popover" class="hl-popover hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="vendor/mermaid.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
